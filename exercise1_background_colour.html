@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 1 - Change Background Colour</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      transition: background-color 0.3s;
+    }
+    button {
+      padding: 10px 25px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      color: white;
+    }
+    #redBtn   { background-color: #d32f2f; }
+    #blueBtn  { background-color: #1976d2; }
+    #greenBtn { background-color: #388e3c; }
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Change Background Colour</h1>
+  <p>Click a button to change the background colour of this page.</p>
+
+  <button id="redBtn">Red</button>
+  <button id="blueBtn">Blue</button>
+  <button id="greenBtn">Green</button>
+
+  <p id="result">Selected colour: None</p>
+
+  <script>
+    // Get the elements from the DOM
+    const redBtn = document.getElementById("redBtn");
+    const blueBtn = document.getElementById("blueBtn");
+    const greenBtn = document.getElementById("greenBtn");
+    const result = document.getElementById("result");
+
+    // Function to change the background colour and show the selected colour
+    function changeColour(colour) {
+      document.body.style.backgroundColor = colour;
+      result.textContent = "Selected colour: " + colour;
+    }
+
+    // Add click events to the buttons
+    redBtn.addEventListener("click", function () {
+      changeColour("Red");
+    });
+
+    blueBtn.addEventListener("click", function () {
+      changeColour("Blue");
+    });
+
+    greenBtn.addEventListener("click", function () {
+      changeColour("Green");
+    });
+  </script>
+
+</body>
+</html>

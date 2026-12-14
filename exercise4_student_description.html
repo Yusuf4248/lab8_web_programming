@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 4 - Student Description</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    textarea {
+      width: 450px;
+      height: 150px;
+      padding: 10px;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+    #charCount {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Student Description</h1>
+
+  <label for="description"><strong>Write a short description about yourself:</strong></label><br>
+  <textarea id="description" placeholder="Type here..."></textarea>
+
+  <p id="charCount">Total characters: 0</p>
+
+  <script>
+    // Get the text area and the counter
+    const description = document.getElementById("description");
+    const charCount = document.getElementById("charCount");
+
+    // The input event runs every time the user types or deletes text
+    description.addEventListener("input", function () {
+      const total = description.value.length;
+      charCount.textContent = "Total characters: " + total;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 3 - Programme Selection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    select {
+      padding: 8px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    #programmeInfo {
+      margin-top: 20px;
+      width: 450px;
+      padding: 15px;
+      background-color: #f1f1f1;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Foundation Programmes</h1>
+
+  <label for="programme"><strong>Choose a programme:</strong></label><br>
+  <select id="programme">
+    <option value="">-- Select a programme --</option>
+    <option value="FIA">Foundation in Arts (FIA)</option>
+    <option value="FIC">Foundation in Computing (FIC)</option>
+  </select>
+
+  <div id="programmeInfo">
+    <p>Please select a programme to see its description.</p>
+  </div>
+
+  <script>
+    // Get the dropdown and the display area
+    const programme = document.getElementById("programme");
+    const programmeInfo = document.getElementById("programmeInfo");
+
+    // Use the change event
+    programme.addEventListener("change", function () {
+      const selected = programme.value;
+
+      if (selected === "FIA") {
+        programmeInfo.innerHTML =
+          "<h3>Foundation in Arts (FIA)</h3>" +
+          "<p>This programme prepares students for degrees in arts, social sciences, " +
+          "business and humanities. Students learn subjects such as communication, " +
+          "economics, mathematics and academic writing.</p>";
+      } else if (selected === "FIC") {
+        programmeInfo.innerHTML =
+          "<h3>Foundation in Computing (FIC)</h3>" +
+          "<p>This programme prepares students for degrees in computer science and " +
+          "information technology. Students learn programming, web development, " +
+          "databases, mathematics and computer fundamentals.</p>";
+      } else {
+        programmeInfo.innerHTML =
+          "<p>Please select a programme to see its description.</p>";
+      }
+    });
+  </script>
+
+</body>
+</html>
